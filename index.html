@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="톡톡메모">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>톡톡 메모 — 생각나면 바로 적고, 계속 알려줘요</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --ink:#3d3428; --sub:#8a7d68; --line:#f0e2c8;
+    --accent:#ff9f43; --accent-dark:#f08a1d; --pink:#ff8fab; --mint:#2ec4a6;
+  }
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, #ffe9c9 0 90px, transparent 91px),
+      radial-gradient(circle at 88% 22%, #ffe3ec 0 70px, transparent 71px),
+      radial-gradient(circle at 80% 90%, #dcf5ee 0 100px, transparent 101px),
+      #fffaf0;
+    min-height:100dvh;
+  }
+  .wrap{ max-width:560px; margin:0 auto; padding:22px 16px 60px; }
+  header{ text-align:center; margin:8px 0 18px; }
+  header .bell{ font-size:44px; display:inline-block; animation:swing 2.6s ease-in-out infinite; transform-origin:top center; }
+  @keyframes swing{ 0%,100%{transform:rotate(0)} 8%{transform:rotate(14deg)} 16%{transform:rotate(-12deg)} 24%{transform:rotate(7deg)} 32%{transform:rotate(0)} }
+  h1{ margin:2px 0 4px; font-size:30px; letter-spacing:-.5px; }
+  header p{ margin:0; color:var(--sub); font-size:14px; }
+  .card{
+    background:#fff; border:1.5px solid var(--line); border-radius:22px;
+    padding:16px; box-shadow:0 6px 20px rgba(190,150,80,.10); margin-bottom:14px;
+  }
+  textarea{
+    width:100%; border:none; outline:none; resize:none; font:inherit; font-size:17px;
+    line-height:1.5; min-height:56px; background:transparent; color:var(--ink);
+  }
+  textarea::placeholder{ color:#c9b896; }
+  .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .label{ font-size:13px; font-weight:700; color:var(--sub); margin:10px 0 7px; }
+  .chip{
+    border:1.5px solid var(--line); background:#fffdf7; color:var(--ink);
+    padding:9px 13px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  }
+  .chip.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .add{
+    width:100%; margin-top:14px; border:none; cursor:pointer;
+    background:linear-gradient(135deg,#ffb35c,#ff8a3d); color:#fff;
+    font:inherit; font-size:17px; font-weight:800; padding:15px; border-radius:16px;
+    box-shadow:0 6px 14px rgba(255,150,60,.35);
+  }
+  .add:active{ transform:scale(.985); }
+  .empty{ text-align:center; color:var(--sub); padding:34px 10px; font-size:15px; line-height:1.7; }
+  .empty .big{ font-size:38px; }
+  .memo{
+    position:relative; border-radius:6px 6px 18px 18px; padding:18px 16px 14px; margin-bottom:14px;
+    box-shadow:0 8px 18px rgba(120,90,40,.13);
+  }
+  .memo::before{
+    content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:86px; height:20px; background:rgba(255,255,255,.55);
+    border-left:1px dashed rgba(0,0,0,.08); border-right:1px dashed rgba(0,0,0,.08); border-radius:2px;
+  }
+  .memo .text{ font-size:18px; font-weight:700; line-height:1.45; word-break:break-word; white-space:pre-wrap; }
+  .memo .meta{ margin-top:6px; font-size:13px; color:rgba(61,52,40,.62); font-weight:600; }
+  .memo .meta .live{ color:#d96c00; }
+  .memo .btns{ display:flex; gap:7px; margin-top:12px; flex-wrap:wrap; }
+  .btn{
+    border:none; cursor:pointer; font:inherit; font-size:14px; font-weight:800;
+    padding:11px 14px; border-radius:12px; background:rgba(255,255,255,.75); color:var(--ink);
+  }
+  .btn.start{ background:var(--ink); color:#fff; flex:1; min-width:130px; }
+  .btn.stop{ background:#e4572e; color:#fff; flex:1; min-width:130px; }
+  .btn.done{ background:rgba(255,255,255,.75); }
+  .btn.del{ background:transparent; color:rgba(61,52,40,.45); padding:11px 8px; }
+  .intervals{ display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .intervals .chip{ padding:7px 11px; font-size:13px; background:rgba(255,255,255,.6); border-color:rgba(0,0,0,.08); }
+  .intervals .chip.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .memo.finished{ opacity:.55; }
+  .memo.finished .text{ text-decoration:line-through; }
+  .tip{ font-size:13px; color:var(--sub); line-height:1.75; }
+  .tip b{ color:var(--ink); }
+  .test{ width:100%; margin-top:10px; }
+  /* 팝업 */
+  .overlay{
+    position:fixed; inset:0; background:rgba(45,35,20,.55); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:50;
+  }
+  .overlay.show{ display:flex; }
+  .popup{
+    background:#fff; border-radius:26px; padding:28px 22px 20px; width:100%; max-width:400px;
+    text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.3);
+    animation:pop .35s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes pop{ from{transform:scale(.7); opacity:0} to{transform:scale(1); opacity:1} }
+  .popup .bell2{ font-size:52px; animation:shake .5s ease-in-out 4; display:inline-block; }
+  @keyframes shake{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(16deg)} 75%{transform:rotate(-16deg)} }
+  .popup .when{ color:var(--accent-dark); font-weight:800; font-size:14px; margin-top:4px; }
+  .popup .msg{ font-size:23px; font-weight:800; line-height:1.45; margin:10px 0 20px; word-break:break-word; white-space:pre-wrap; }
+  .popup button{ width:100%; border:none; cursor:pointer; font:inherit; font-weight:800; border-radius:14px; padding:14px; font-size:16px; margin-top:8px; }
+  .popup .ok{ background:var(--mint); color:#fff; }
+  .popup .snooze{ background:#fff3df; color:#b96a00; }
+  .popup .keep{ background:#f3efe8; color:var(--sub); font-size:14px; padding:11px; }
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:var(--ink); color:#fff; padding:12px 18px; border-radius:999px; font-size:14px; font-weight:700;
+    transition:transform .3s; z-index:60; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bell">🔔</div>
+    <h1>톡톡 메모</h1>
+    <p>갑자기 생각나면 바로 적어두세요.<br>정한 간격마다 팝업으로 계속 알려드려요.</p>
+  </header>
+
+  <div class="card">
+    <textarea id="input" placeholder="예) 내일 우산 챙기기, 엄마한테 전화하기…" rows="2"></textarea>
+    <div class="label">몇 분마다 알려줄까요?</div>
+    <div class="row" id="newIntervals"></div>
+    <button class="add" id="addBtn">메모하고 알림 시작 🔔</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card tip">
+    <b>알아두면 좋아요</b><br>
+    · 알림은 이 앱이 열려 있는 동안 팝업 + 소리 + 진동으로 와요. 폰 홈 화면에 추가해두고 앱을 켜둔 채로 쓰면 제일 확실해요.<br>
+    · 앱을 껐다 켜도 메모와 알림 설정은 그대로 남아 있고, 놓친 알림은 켜자마자 알려드려요.<br>
+    · 팝업에서 <b>완료했어요</b>를 누르면 그 메모 알림이 멈춰요.
+    <button class="btn test" id="testBtn" style="background:#fff3df;color:#b96a00;">알림 팝업 테스트해보기</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div class="bell2">🔔</div>
+    <div class="when" id="popWhen">알림이에요!</div>
+    <div class="msg" id="popMsg"></div>
+    <button class="ok" id="popDone">✅ 완료했어요 (알림 끄기)</button>
+    <button class="snooze" id="popSnooze">⏰ 5분 뒤에 다시 알려줘</button>
+    <button class="keep" id="popKeep">닫기 (정한 간격대로 계속 알리기)</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const INTERVALS = [5, 10, 15, 30, 60];
+const COLORS = ["#fff3b0", "#ffd6e0", "#c8f2e4", "#d3e5ff", "#ffe3c2", "#eadcff"];
+const KEY = "toktok-memo-v1";
+let memos = load();
+let newInterval = 10;
+let popupId = null;
+let audioCtx = null;
+
+function load(){
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(memos)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtInterval(m){ return m >= 60 ? (m/60) + "시간" : m + "분"; }
+function fmtLeft(ms){
+  if (ms <= 0) return "지금!";
+  const s = Math.ceil(ms/1000);
+  if (s < 60) return s + "초 뒤";
+  const m = Math.floor(s/60), r = s%60;
+  if (m < 60) return m + "분 " + String(r).padStart(2,"0") + "초 뒤";
+  return Math.floor(m/60) + "시간 " + (m%60) + "분 뒤";
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* 새 메모 간격 선택 */
+function renderNewIntervals(){
+  document.getElementById("newIntervals").innerHTML = INTERVALS.map(m =>
+    `<button class="chip ${m===newInterval?"on":""}" data-m="${m}">${fmtInterval(m)}마다</button>`).join("");
+  document.querySelectorAll("#newIntervals .chip").forEach(b =>
+    b.onclick = () => { newInterval = +b.dataset.m; renderNewIntervals(); });
+}
+
+function render(){
+  const list = document.getElementById("list");
+  if (!memos.length){
+    list.innerHTML = `<div class="empty"><div class="big">📌</div>아직 메모가 없어요.<br>생각나는 거 있으면 위에 적어보세요!</div>`;
+    return;
+  }
+  const now = Date.now();
+  list.innerHTML = memos.map((m, i) => {
+    const color = COLORS[i % COLORS.length];
+    const meta = m.done
+      ? "완료한 메모예요 🎉"
+      : m.active
+        ? `<span class="live">🔔 ${fmtInterval(m.interval)}마다 알리는 중 · 다음 알림 ${fmtLeft(m.nextAt - now)}</span>`
+        : `알림 꺼져 있어요 · ${fmtInterval(m.interval)}마다`;
+    return `<div class="memo ${m.done?"finished":""}" style="background:${color}; transform:rotate(${i%2? .4 : -.4}deg)">
+      <div class="text">${esc(m.text)}</div>
+      <div class="meta" data-meta="${m.id}">${meta}</div>
+      ${m.done ? "" : `<div class="intervals">${INTERVALS.map(v =>
+        `<button class="chip ${v===m.interval?"on":""}" data-act="interval" data-id="${m.id}" data-m="${v}">${fmtInterval(v)}</button>`).join("")}</div>`}
+      <div class="btns">
+        ${m.done
+          ? `<button class="btn start" data-act="restart" data-id="${m.id}">다시 알리기</button>`
+          : m.active
+            ? `<button class="btn stop" data-act="stop" data-id="${m.id}">알림 끄기</button>`
+            : `<button class="btn start" data-act="start" data-id="${m.id}">🔔 알림 켜기</button>`}
+        ${m.done ? "" : `<button class="btn done" data-act="done" data-id="${m.id}">✅ 완료</button>`}
+        <button class="btn del" data-act="del" data-id="${m.id}">삭제</button>
+      </div>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id, b.dataset.m));
+}
+
+function act(action, id, val){
+  const m = memos.find(x => x.id === id);
+  if (!m) return;
+  if (action === "interval"){
+    m.interval = +val;
+    if (m.active){ m.nextAt = Date.now() + m.interval*60000; toast(`${fmtInterval(m.interval)}마다 알려드릴게요 🔔`); }
+  }
+  if (action === "start"){ m.active = true; m.done = false; m.nextAt = Date.now() + m.interval*60000; askNotify(); toast(`좋아요! ${fmtInterval(m.interval)} 뒤부터 알려드릴게요 🔔`); }
+  if (action === "stop"){ m.active = false; toast("알림을 껐어요."); }
+  if (action === "done"){ m.done = true; m.active = false; toast("완료! 수고했어요 🎉"); }
+  if (action === "restart"){ m.done = false; m.active = true; m.nextAt = Date.now() + m.interval*60000; askNotify(); }
+  if (action === "del"){
+    if (!confirm("이 메모를 지울까요?")) return;
+    memos = memos.filter(x => x.id !== id);
+  }
+  save(); render();
+}
+
+document.getElementById("addBtn").onclick = () => {
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if (!text){ toast("메모 내용을 먼저 적어주세요 ✏️"); input.focus(); return; }
+  memos.unshift({ id: uid(), text, interval: newInterval, active: true, done: false,
+                  nextAt: Date.now() + newInterval*60000, createdAt: Date.now() });
+  input.value = "";
+  save(); render(); askNotify();
+  toast(`저장했어요! ${fmtInterval(newInterval)}마다 알려드릴게요 🔔`);
+};
+
+/* 소리 + 진동 + 시스템 알림 */
+function beep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    [0, .35, .7].forEach(off => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(.0001, audioCtx.currentTime + off);
+      g.gain.exponentialRampToValueAtTime(.25, audioCtx.currentTime + off + .03);
+      g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + off + .3);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + off); o.stop(audioCtx.currentTime + off + .32);
+    });
+  }catch(e){}
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+}
+function askNotify(){
+  if ("Notification" in window && Notification.permission === "default"){
+    Notification.requestPermission().catch(()=>{});
+  }
+}
+function systemNotify(text){
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const opts = { body: text, icon: "icon.png", tag: "toktok", renotify: true };
+  if (navigator.serviceWorker && navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(reg => reg.showNotification("🔔 톡톡 메모", opts)).catch(()=>{
+      try{ new Notification("🔔 톡톡 메모", opts); }catch(e){}
+    });
+  } else {
+    try{ new Notification("🔔 톡톡 메모", opts); }catch(e){}
+  }
+}
+
+/* 팝업 */
+function showPopup(m, missed){
+  popupId = m.id;
+  document.getElementById("popWhen").textContent = missed ? "놓쳤던 알림이에요!" : "알림이에요! 잊지 마세요 🙌";
+  document.getElementById("popMsg").textContent = m.text;
+  document.getElementById("overlay").classList.add("show");
+  beep(); systemNotify(m.text);
+}
+function closePopup(){
+  document.getElementById("overlay").classList.remove("show");
+  popupId = null;
+}
+document.getElementById("popDone").onclick = () => { if (popupId) act("done", popupId); closePopup(); };
+document.getElementById("popSnooze").onclick = () => {
+  const m = memos.find(x => x.id === popupId);
+  if (m){ m.active = true; m.done = false; m.nextAt = Date.now() + 5*60000; save(); render(); toast("5분 뒤에 다시 알려드릴게요 ⏰"); }
+  closePopup();
+};
+document.getElementById("popKeep").onclick = closePopup;
+
+document.getElementById("testBtn").onclick = () => {
+  askNotify();
+  showPopup({ id: "__test__", text: "이렇게 팝업이 떠요! 🔔" }, false);
+};
+
+/* 타이머: 1초마다 확인, 놓친 알림은 켜자마자 */
+function tick(){
+  const now = Date.now();
+  let changed = false;
+  for (const m of memos){
+    if (m.active && !m.done && m.nextAt <= now){
+      const missed = now - m.nextAt > 60000;
+      m.nextAt = now + m.interval*60000;   // 다음 알림 예약
+      changed = true;
+      if (!popupId) showPopup(m, missed);
+    }
+  }
+  if (changed) save();
+  document.querySelectorAll("[data-meta]").forEach(el => {
+    const m = memos.find(x => x.id === el.dataset.meta);
+    if (m && m.active && !m.done)
+      el.innerHTML = `<span class="live">🔔 ${fmtInterval(m.interval)}마다 알리는 중 · 다음 알림 ${fmtLeft(m.nextAt - now)}</span>`;
+  });
+}
+renderNewIntervals();
+render();
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+if ("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
