@@ -150,10 +150,24 @@
   }
   .memo .pin{ position:absolute; top:6px; right:9px; font-size:15px; }
   .bellBtn{
-    position:absolute; top:4px; right:34px; width:32px; height:32px; border:none; cursor:pointer;
-    border-radius:50%; background:rgba(255,255,255,.7); font-size:16px; line-height:1;
-    box-shadow:0 2px 6px rgba(90,65,30,.18); padding:0;
+    position:absolute; top:7px; right:32px; width:24px; height:24px; border:none; cursor:pointer;
+    border-radius:50%; background:rgba(255,255,255,.55); font-size:12.5px; line-height:1;
+    color:rgba(61,52,40,.75); padding:0;
   }
+  .bellBtn .dot{
+    position:absolute; top:-1px; right:-1px; width:8px; height:8px; border-radius:50%;
+    background:#ff8a3d; border:1.5px solid #fff;
+  }
+  .memoActions{ display:flex; gap:8px; margin-top:16px; }
+  .memoActions button{
+    flex:1; border:none; cursor:pointer; font-size:17px; font-weight:700;
+    padding:12px; border-radius:14px; background:var(--bg); color:var(--ink);
+  }
+  .memoActions .doneBtn{ background:var(--mint); color:#fff; }
+  .memoActions .delBtn{ background:#ffe9e2; color:#d64f26; }
+  #alarmMemo{ width:100%; border:1.5px dashed var(--line); outline:none; resize:none;
+    background:var(--bg); color:var(--ink); border-radius:14px; padding:12px 14px;
+    font-size:20px; font-weight:700; line-height:1.4; margin:10px 0 4px; min-height:52px; }
   .bellBtn:active{ transform:scale(.92); }
   .helpBtn{
     position:absolute; top:0; left:0; width:38px; height:38px; border:1.5px solid var(--line);
@@ -275,7 +289,7 @@
     <div class="tip" style="margin-top:10px">
     <b>포스트잇 붙이기</b><br>
     · 메모를 적고 간격(5분~1시간, 알림 없음)이나 매일 정한 시각을 골라 붙여요.<br>
-    · 포스트잇 우측 핀 옆 <b>종 모양 🔔</b>을 누르면 그 메모 알림을 바꾸거나 끌 수 있어요. 종에 줄이 그어져 있으면(🔕) 알림이 꺼진 거예요.<br>
+    · 포스트잇 우측 핀 옆 <b>톱니바퀴 ⚙️</b>를 누르면 메모 내용·알림을 바꾸거나 완료·떼기를 할 수 있어요. 톱니바퀴에 주황 점이 있으면 알림이 켜진 거예요.<br>
     · 우측 상단 <b>🎨 테마설정</b>에서 테마·글씨체·알림 받을 시간대를 바꿔요.<br><br>
     <b>알아두면 좋아요</b><br>
     · 알림은 이 앱이 열려 있는 동안 팝업 + 소리 + 진동으로 와요. 폰 홈 화면에 추가해두고 앱을 켜둔 채로 쓰면 제일 확실해요.<br>
@@ -288,8 +302,9 @@
 
   <div class="settingsOverlay" id="alarmOverlay">
   <div class="card settingsPanel">
-    <div class="settingsHead"><div class="title">🔔 알림 설정</div><button class="closeBtn" id="alarmClose">✕</button></div>
-    <div class="alarmMemo" id="alarmMemo"></div>
+    <div class="settingsHead"><div class="title">⚙️ 메모 설정</div><button class="closeBtn" id="alarmClose">✕</button></div>
+    <div class="label">메모 내용</div>
+    <textarea id="alarmMemo" rows="2"></textarea>
     <div class="label">어떻게 알려줄까요?</div>
     <div class="modeRow" id="alarmModeRow">
       <button data-mode="interval">⏱ 간격마다 계속</button>
@@ -304,6 +319,10 @@
       <div class="row"><input type="time" id="alarmTime" value="09:00"></div>
     </div>
     <div class="alarmStatus" id="alarmStatus"></div>
+    <div class="memoActions">
+      <button class="doneBtn" id="alarmDone">✅ 완료</button>
+      <button class="delBtn" id="alarmDel">🗑 떼기</button>
+    </div>
   </div>
   </div>
 </div>
@@ -443,15 +462,9 @@ function render(){
   const notes = (THEMES.find(t => t.id === settings.theme) || THEMES[0]).notes;
   list.innerHTML = memos.map((m, i) => `
     <div class="memo ${m.done?"finished":""}" style="background-color:${notes[i % notes.length]}; transform:rotate(${[-1.4,1.1,-.7,1.5,-1.1,.8][i%6]}deg)">
-      <button class="bellBtn" data-act="alarm" data-id="${m.id}" title="알림 설정">${(m.active && !m.done) ? "🔔" : "🔕"}</button>
+      <button class="bellBtn" data-act="alarm" data-id="${m.id}" title="메모 설정">⚙️${(m.active && !m.done) ? '<span class="dot"></span>' : ""}</button>
       <div class="pin">📌</div>
       <div class="text">${esc(m.text)}</div>
-      <div class="btns">
-        ${m.done
-          ? `<button class="btn" data-act="restart" data-id="${m.id}">다시 붙이기</button>`
-          : `<button class="btn" data-act="done" data-id="${m.id}">✅ 완료</button>`}
-        <button class="btn del" data-act="del" data-id="${m.id}">떼기</button>
-      </div>
     </div>`).join("");
   list.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id, b.dataset.m));
 }
@@ -600,7 +613,7 @@ function openAlarm(id){
   const m = memos.find(x => x.id === id);
   if (!m) return;
   alarmId = id;
-  document.getElementById("alarmMemo").textContent = m.text;
+  document.getElementById("alarmMemo").value = m.text;
   renderAlarm();
   document.getElementById("alarmOverlay").classList.add("open");
 }
@@ -621,6 +634,7 @@ function renderAlarm(){
   });
   document.getElementById("alarmTime").value = m.time || "09:00";
   document.getElementById("alarmStatus").innerHTML = metaText(m, Date.now());
+  document.getElementById("alarmDone").textContent = m.done ? "📌 다시 붙이기" : "✅ 완료";
 }
 document.querySelectorAll("#alarmModeRow button").forEach(b => b.onclick = () => {
   const m = memos.find(x => x.id === alarmId);
@@ -640,6 +654,26 @@ document.getElementById("alarmTime").onchange = (e) => {
   toast(`매일 ${fmtClock(m.nextAt)}에 알려드릴게요 🔔`);
 };
 const alarmOverlay = document.getElementById("alarmOverlay");
+document.getElementById("alarmMemo").addEventListener("input", (e) => {
+  const m = memos.find(x => x.id === alarmId);
+  if (!m) return;
+  m.text = e.target.value;
+  save(); render();
+});
+document.getElementById("alarmDone").onclick = () => {
+  const m = memos.find(x => x.id === alarmId);
+  if (!m) return;
+  act(m.done ? "restart" : "done", alarmId);
+  alarmOverlay.classList.remove("open"); alarmId = null;
+};
+document.getElementById("alarmDel").onclick = () => {
+  if (!alarmId) return;
+  if (!confirm("이 포스트잇을 뗄까요?")) return;
+  memos = memos.filter(x => x.id !== alarmId);
+  save(); render();
+  alarmOverlay.classList.remove("open"); alarmId = null;
+  toast("포스트잇을 뗐어요.");
+};
 document.getElementById("alarmClose").onclick = () => { alarmOverlay.classList.remove("open"); alarmId = null; };
 alarmOverlay.addEventListener("click", (e) => {
   if (e.target === alarmOverlay){ alarmOverlay.classList.remove("open"); alarmId = null; }
