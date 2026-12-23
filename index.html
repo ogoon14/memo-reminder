@@ -143,6 +143,7 @@
   .pencil{
     position:absolute; font-size:30px; line-height:1; pointer-events:none; z-index:3;
     opacity:0; transform:rotate(8deg) translateY(4px); transition:opacity .2s;
+    transform-origin:82% 92%;
     filter:drop-shadow(0 3px 3px rgba(90,65,30,.35));
   }
   .pencil.show{ opacity:1; }
@@ -402,7 +403,7 @@
       <div class="row"><input type="time" id="alarmTime" value="09:00"></div>
     </div>
     <div class="alarmStatus" id="alarmStatus"></div>
-    <button class="alarmCloseBtn" id="alarmSaveClose">다 됐어요 ✓</button>
+    <button class="alarmCloseBtn" id="alarmSaveClose">변경사항 저장 ✓</button>
     <div class="alarmDivider"></div>
     <div class="label">이 포스트잇</div>
     <div class="memoActions">
@@ -817,8 +818,10 @@ settingsOverlay.addEventListener("click", (e) => {
       lines += count;
       lastW = ctx.measureText(cur).width;
     }
-    const x = Math.min(16 + lastW + 2, note.clientWidth - 40);
-    const y = 22 + (lines - 1) * lineHeight + lineHeight - 26;
+    const caretX = 16 + lastW;
+    const baseline = 22 + (lines - 1) * lineHeight + lineHeight - 7;
+    const x = Math.max(2, Math.min(caretX - 25, note.clientWidth - 34));
+    const y = baseline - 29;
     pencil.style.left = x + "px";
     pencil.style.top = Math.min(y, note.clientHeight - 38) + "px";
   }
