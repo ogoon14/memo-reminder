@@ -120,6 +120,7 @@
     line-height:1.5; min-height:58px; background:transparent; color:var(--ink);
   }
   textarea::placeholder{ color:rgba(61,52,40,.45); }
+  textarea:focus::placeholder{ opacity:0; }
   .writeNote{
     position:relative; border-radius:3px 3px 18px 3px; padding:22px 16px 14px;
     margin:14px 2px 4px; transform:rotate(-.6deg); color:#3d3428;
@@ -846,7 +847,7 @@ settingsOverlay.addEventListener("click", (e) => {
     const caretX = 16 + lastW;
     const baseline = 22 + (lines - 1) * lineHeight + lineHeight - 7;
     const x = Math.max(2, Math.min(caretX + 36, note.clientWidth - 4));
-    const y = baseline - 29;
+    const y = baseline - 38;
     pencil.style.left = x + "px";
     pencil.style.top = Math.min(y, note.clientHeight - 38) + "px";
   }
