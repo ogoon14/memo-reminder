@@ -845,7 +845,7 @@ settingsOverlay.addEventListener("click", (e) => {
     }
     const caretX = 16 + lastW;
     const baseline = 22 + (lines - 1) * lineHeight + lineHeight - 7;
-    const x = Math.max(2, Math.min(caretX - 5, note.clientWidth - 34));
+    const x = Math.max(2, Math.min(caretX + 14, note.clientWidth - 16));
     const y = baseline - 29;
     pencil.style.left = x + "px";
     pencil.style.top = Math.min(y, note.clientHeight - 38) + "px";
