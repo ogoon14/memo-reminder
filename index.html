@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Poor+Story&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&family=Poor+Story&family=Single+Day&family=Yeon+Sung&display=swap" rel="stylesheet">
 <title>톡톡 메모 — 생각나면 바로 적고, 계속 알려줘요</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -33,6 +33,14 @@
     --accent:#ffb35c; --accent-dark:#ffb35c; --bg1:#322d63; --bg2:#452b57; --bg3:#1f3a52; --bg:#191633; }
   body[data-font="jua"]{ --font:"Jua","Apple SD Gothic Neo",sans-serif; }
   body[data-font="gaegu"]{ --font:"Gaegu","Apple SD Gothic Neo",sans-serif; }
+  body[data-font="dongle"]{ --font:"Dongle","Apple SD Gothic Neo",sans-serif; font-size:21px; }
+  body[data-font="gamja"]{ --font:"Gamja Flower","Apple SD Gothic Neo",sans-serif; font-size:19px; }
+  body[data-font="melody"]{ --font:"Hi Melody","Apple SD Gothic Neo",sans-serif; font-size:19px; }
+  body[data-font="singleday"]{ --font:"Single Day","Apple SD Gothic Neo",sans-serif; font-size:18.5px; }
+  body[data-font="yeonsung"]{ --font:"Yeon Sung","Apple SD Gothic Neo",sans-serif; font-size:18.5px; }
+  body[data-font="dodum"]{ --font:"Gowun Dodum","Apple SD Gothic Neo",sans-serif; font-size:16.5px; }
+  body[data-font="nanumpen"]{ --font:"Nanum Pen Script","Apple SD Gothic Neo",sans-serif; font-size:20px; }
+  body[data-font="dohyeon"]{ --font:"Do Hyeon","Apple SD Gothic Neo",sans-serif; }
   body{
     margin:0; color:var(--ink); font-family:var(--font); font-size:17px;
     background:
@@ -350,9 +358,17 @@ const THEMES = [
   { id:"night",      name:"밤하늘",         emoji:"🌙", sw:"linear-gradient(135deg,#3d3763,#191633)", notes:["#fff3b0","#ffd6e0","#c8f2e4","#d3e5ff","#ffe3c2","#eadcff"] },
 ];
 const FONTS = [
-  { id:"gaegu", name:"개구쟁이체" },
-  { id:"jua",   name:"주아체" },
-  { id:"poor",  name:"푸어스토리체" },
+  { id:"poor",      name:"푸어스토리체", family:"'Poor Story'" },
+  { id:"dongle",    name:"동글체",       family:"Dongle" },
+  { id:"gamja",     name:"감자꽃체",     family:"'Gamja Flower'" },
+  { id:"melody",    name:"하이멜로디체", family:"'Hi Melody'" },
+  { id:"singleday", name:"싱글데이체",   family:"'Single Day'" },
+  { id:"yeonsung",  name:"연성체",       family:"'Yeon Sung'" },
+  { id:"gaegu",     name:"개구쟁이체",   family:"Gaegu" },
+  { id:"jua",       name:"주아체",       family:"Jua" },
+  { id:"dohyeon",   name:"도현체",       family:"'Do Hyeon'" },
+  { id:"nanumpen",  name:"나눔펜체",     family:"'Nanum Pen Script'" },
+  { id:"dodum",     name:"고운돋움체",   family:"'Gowun Dodum'" },
 ];
 const KEY = "toktok-memo-v1", SKEY = "toktok-memo-settings-v1";
 let memos = load(KEY, []);
@@ -506,7 +522,7 @@ function applySettings(){
   });
   document.getElementById("fonts").innerHTML = FONTS.map(f =>
     `<button class="chip ${f.id===settings.font?"on":""}" data-font="${f.id}"
-      style="font-family:${f.id==="jua"?"Jua":f.id==="poor"?"'Poor Story'":"Gaegu"},sans-serif">${f.name}</button>`).join("");
+      style="font-family:${f.family},sans-serif">${f.name}</button>`).join("");
   document.querySelectorAll("#fonts .chip").forEach(b => b.onclick = () => {
     settings.font = b.dataset.font; settings.fontChosen = true; saveSettings(); applySettings();
   });
