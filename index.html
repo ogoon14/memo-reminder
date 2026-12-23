@@ -356,6 +356,20 @@
       <input type="time" id="winEnd" value="22:00"> <span style="font-weight:700">까지만</span>
     </div>
     <div class="tip" id="winTip" style="margin-top:8px">켜면 이 시간대에만 팝업이 와요. 시간대 밖 알림은 시작 시간에 모아서 알려드려요.</div>
+    <div class="label">🔔 알림 방식</div>
+    <div class="windowRow">
+      <label class="switch"><input type="checkbox" id="popOn"><span></span></label>
+      <span>💬 팝업 띄우기</span>
+    </div>
+    <div class="windowRow" style="margin-top:8px">
+      <label class="switch"><input type="checkbox" id="soundOn"><span></span></label>
+      <span>🔊 소리 내기</span>
+    </div>
+    <div class="windowRow" style="margin-top:8px">
+      <label class="switch"><input type="checkbox" id="vibeOn"><span></span></label>
+      <span>📳 진동 울리기</span>
+    </div>
+    <div class="tip" style="margin-top:8px">원하는 것만 켜두세요. 팝업을 꺼도 소리·진동은 켠 대로 와요.</div>
   </div>
   </div>
 
@@ -390,9 +404,9 @@
     <b>포스트잇 붙이기</b><br>
     · 메모를 적고 간격(5분~1시간, 알림 없음)이나 매일 정한 시각을 골라 붙여요.<br>
     · 포스트잇 우측 핀 옆 <b>톱니바퀴 ⚙️</b>를 누르면 메모 내용·알림을 바꾸거나 완료·떼기를 할 수 있어요. 톱니바퀴에 주황 점이 있으면 알림이 켜진 거예요.<br>
-    · 우측 상단 <b>🎨 테마설정</b>에서 테마·글씨체·알림 받을 시간대를 바꿔요.<br><br>
+    · 우측 상단 <b>🎨 테마설정</b>에서 테마·글씨체·알림 받을 시간대를 바꾸고, 팝업·소리·진동 중 원하는 것만 켜둘 수 있어요.<br><br>
     <b>알아두면 좋아요</b><br>
-    · 알림은 이 앱이 열려 있는 동안 팝업 + 소리 + 진동으로 와요. 폰 홈 화면에 추가해두고 앱을 켜둔 채로 쓰면 제일 확실해요.<br>
+    · 알림은 이 앱이 열려 있는 동안 와요. 팝업·소리·진동은 🎨 테마설정에서 골라 켜고 끌 수 있어요. 폰 홈 화면에 추가해두고 앱을 켜둔 채로 쓰면 제일 확실해요.<br>
     · 앱을 껐다 켜도 포스트잇과 설정은 그대로 남아 있고, 놓친 알림은 켜자마자 알려드려요.<br>
     · 팝업에서 <b>완료했어요</b>를 누르면 그 메모 알림이 멈춰요.
     <button class="btn test" id="testBtn">알림 팝업 테스트해보기 🔔</button>
@@ -473,7 +487,7 @@ const FONTS = [
 ];
 const KEY = "toktok-memo-v1", SKEY = "toktok-memo-settings-v1";
 let memos = load(KEY, []);
-let settings = Object.assign({ theme:"postit", font:"poor", winOn:false, winStart:"09:00", winEnd:"22:00" }, load(SKEY, {}));
+let settings = Object.assign({ theme:"postit", font:"poor", winOn:false, winStart:"09:00", winEnd:"22:00", popOn:true, soundOn:true, vibeOn:true }, load(SKEY, {}));
 if (!settings.fontV2){ settings.font = "poor"; settings.fontV2 = true; }  // 기본 글꼴은 푸어스토리
 let newInterval = 10, newMode = "interval";
 let popupId = null, audioCtx = null;
@@ -628,6 +642,9 @@ function applySettings(){
     settings.font = b.dataset.font; settings.fontChosen = true; saveSettings(); applySettings();
   });
   document.getElementById("winOn").checked = settings.winOn;
+  document.getElementById("popOn").checked = settings.popOn;
+  document.getElementById("soundOn").checked = settings.soundOn;
+  document.getElementById("vibeOn").checked = settings.vibeOn;
   document.getElementById("winStart").value = settings.winStart;
   document.getElementById("winEnd").value = settings.winEnd;
   document.getElementById("winInputs").style.display = settings.winOn ? "flex" : "none";
@@ -639,13 +656,18 @@ document.getElementById("winOn").onchange = (e) => {
   settings.winOn = e.target.checked; saveSettings(); applySettings(); render();
   toast(settings.winOn ? "정한 시간대에만 알려드릴게요 🕐" : "종일 알려드릴게요 🔔");
 };
+["popOn","soundOn","vibeOn"].forEach(id => document.getElementById(id).onchange = (e) => {
+  settings[id] = e.target.checked; saveSettings();
+  const names = { popOn:"팝업", soundOn:"소리", vibeOn:"진동" };
+  toast(`${names[id]} ${e.target.checked ? "켰어요" : "껐어요"}`);
+});
 ["winStart","winEnd"].forEach(id => document.getElementById(id).onchange = (e) => {
   settings[id] = e.target.value || settings[id]; saveSettings(); applySettings(); render();
 });
 
 /* 소리 + 진동 + 시스템 알림 */
 function beep(){
-  try{
+  if (settings.soundOn) try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     [0, .35, .7].forEach(off => {
@@ -658,7 +680,7 @@ function beep(){
       o.start(audioCtx.currentTime + off); o.stop(audioCtx.currentTime + off + .32);
     });
   }catch(e){}
-  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+  if (settings.vibeOn && navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
 }
 function askNotify(){
   if ("Notification" in window && Notification.permission === "default"){
@@ -679,11 +701,12 @@ function systemNotify(text){
 
 /* 팝업 */
 function showPopup(m, missed){
+  beep(); systemNotify(m.text);
+  if (!settings.popOn){ toast(`🔔 ${m.text}`); return; }
   popupId = m.id;
   document.getElementById("popWhen").textContent = missed ? "놓쳤던 알림이에요!" : "알림이에요! 잊지 마세요 🙌";
   document.getElementById("popMsg").textContent = m.text;
   document.getElementById("overlay").classList.add("show");
-  beep(); systemNotify(m.text);
 }
 function closePopup(){
   document.getElementById("overlay").classList.remove("show");
