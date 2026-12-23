@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff7e6">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="톡톡메모">
@@ -15,7 +16,7 @@
 <title>톡톡 메모 — 생각나면 바로 적고, 계속 알려줘요</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  :root{
+  :root{ color-scheme:light;
     --ink:#3d3428; --sub:#8a7d68; --line:#f0e2c8; --card:#fffdf7;
     --accent:#ff9f43; --accent-dark:#f08a1d; --mint:#2ec4a6;
     --bg1:#ffe9c9; --bg2:#ffe3ec; --bg3:#dcf5ee; --bg:#fffaf0;
@@ -77,6 +78,7 @@
       radial-gradient(circle at 88% 22%, var(--bg2) 0 70px, transparent 71px),
       radial-gradient(circle at 80% 90%, var(--bg3) 0 100px, transparent 101px),
       var(--bg);
+    background-color:var(--bg);
     min-height:100dvh; transition:background .3s;
   }
   button, input, textarea { font-family:var(--font); }
@@ -115,7 +117,38 @@
     width:100%; border:none; outline:none; resize:none; font-size:20px;
     line-height:1.5; min-height:58px; background:transparent; color:var(--ink);
   }
-  textarea::placeholder{ color:var(--sub); opacity:.65; }
+  textarea::placeholder{ color:rgba(61,52,40,.45); }
+  .writeNote{
+    position:relative; border-radius:3px 3px 18px 3px; padding:22px 16px 14px;
+    margin:14px 2px 4px; transform:rotate(-.6deg); color:#3d3428;
+    background-color:#fff3b0;
+    background-image:repeating-linear-gradient(transparent, transparent 29px, rgba(0,0,0,.055) 30px);
+    box-shadow:0 12px 22px rgba(90,65,30,.20);
+  }
+  .writeNote::before{
+    content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:92px; height:23px; background:rgba(255,255,255,.55);
+    border-left:1px dashed rgba(0,0,0,.10); border-right:1px dashed rgba(0,0,0,.10); border-radius:2px;
+  }
+  .writeNote::after{
+    content:""; position:absolute; right:0; bottom:0; width:0; height:0;
+    border-style:solid; border-width:0 0 20px 20px;
+    border-color:transparent transparent rgba(0,0,0,.14) transparent;
+    border-bottom-right-radius:16px;
+  }
+  .writeNote .pin{ position:absolute; top:7px; right:11px; font-size:16px; }
+  .writeNote textarea{ color:#3d3428; caret-color:#f08a1d; min-height:66px; }
+  .pencil{
+    position:absolute; font-size:30px; line-height:1; pointer-events:none; z-index:3;
+    opacity:0; transform:rotate(8deg) translateY(4px); transition:opacity .2s;
+    filter:drop-shadow(0 3px 3px rgba(90,65,30,.35));
+  }
+  .pencil.show{ opacity:1; }
+  .pencil.writing{ animation:writeWiggle .28s ease-in-out infinite alternate; }
+  @keyframes writeWiggle{
+    from{ transform:rotate(2deg) translate(0,0); }
+    to{ transform:rotate(13deg) translate(2px,-3px); }
+  }
   .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .label{ font-size:16px; font-weight:700; color:var(--sub); margin:12px 0 7px; }
   .chip{
@@ -308,7 +341,11 @@
   </div>
 
   <div class="card">
-    <textarea id="input" placeholder="예) 내일 우산 챙기기, 엄마한테 전화하기…" rows="2"></textarea>
+    <div class="writeNote" id="writeNote">
+      <div class="pin">📌</div>
+      <textarea id="input" placeholder="여기에 적어보세요 ✏️ 예) 내일 우산 챙기기…" rows="2"></textarea>
+      <div class="pencil" id="pencil">✏️</div>
+    </div>
     <div class="label">어떻게 알려줄까요?</div>
     <div class="modeRow" id="modeRow">
       <button data-mode="interval" class="on">⏱ 간격마다 계속</button>
@@ -558,6 +595,7 @@ function applySettings(){
   document.body.dataset.theme = settings.theme === "postit" ? "" : settings.theme;
   document.body.dataset.font = settings.font;
   const theme = THEMES.find(t => t.id === settings.theme) || THEMES[0];
+  document.getElementById("writeNote").style.backgroundColor = theme.notes[0];
   document.getElementById("themeName").textContent = `${theme.emoji} 지금 테마: ${theme.name}`;
   document.getElementById("themes").innerHTML = THEMES.map(t =>
     `<button class="swatch ${t.id===settings.theme?"on":""}" data-theme="${t.id}" title="${t.name}" style="background:${t.sw}">${t.emoji}</button>`).join("");
@@ -752,6 +790,50 @@ document.getElementById("settingsClose").onclick = () => settingsOverlay.classLi
 settingsOverlay.addEventListener("click", (e) => {
   if (e.target === settingsOverlay) settingsOverlay.classList.remove("open");
 });
+/* 연필이 글자 끝을 따라다니며 적는 느낌 */
+(function(){
+  const input = document.getElementById("input");
+  const pencil = document.getElementById("pencil");
+  const note = document.getElementById("writeNote");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  let idleTimer = null;
+  function placePencil(){
+    const style = getComputedStyle(input);
+    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const lineHeight = parseFloat(style.lineHeight) || 30;
+    const maxW = input.clientWidth - 8;
+    const rawLines = input.value.slice(0, input.selectionStart ?? input.value.length).split("\n");
+    let lines = 0, lastW = 0;
+    for (const raw of rawLines){
+      let cur = "";
+      let count = 1;
+      for (const ch of raw){
+        if (ctx.measureText(cur + ch).width > maxW && cur){ count++; cur = ch; }
+        else cur += ch;
+      }
+      lines += count;
+      lastW = ctx.measureText(cur).width;
+    }
+    const x = Math.min(16 + lastW + 2, note.clientWidth - 40);
+    const y = 22 + (lines - 1) * lineHeight + lineHeight - 26;
+    pencil.style.left = x + "px";
+    pencil.style.top = Math.min(y, note.clientHeight - 38) + "px";
+  }
+  function showPencil(writing){
+    placePencil();
+    pencil.classList.add("show");
+    pencil.classList.toggle("writing", !!writing);
+    clearTimeout(idleTimer);
+    if (writing) idleTimer = setTimeout(() => pencil.classList.remove("writing"), 650);
+  }
+  input.addEventListener("focus", () => showPencil(false));
+  input.addEventListener("input", () => showPencil(true));
+  input.addEventListener("click", () => showPencil(false));
+  input.addEventListener("keyup", () => showPencil(false));
+  input.addEventListener("blur", () => { pencil.classList.remove("show","writing"); });
+})();
+
 applySettings();
 renderNewIntervals();
 render();
