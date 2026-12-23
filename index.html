@@ -142,15 +142,15 @@
   .writeNote textarea{ color:#3d3428; caret-color:#f08a1d; min-height:66px; }
   .pencil{
     position:absolute; font-size:30px; line-height:1; pointer-events:none; z-index:3;
-    opacity:0; transform:rotate(8deg) translateY(4px); transition:opacity .2s;
-    transform-origin:82% 92%;
+    opacity:0; transform:scaleX(-1) rotate(8deg) translateY(4px); transition:opacity .2s;
+    transform-origin:18% 92%;
     filter:drop-shadow(0 3px 3px rgba(90,65,30,.35));
   }
   .pencil.show{ opacity:1; }
   .pencil.writing{ animation:writeWiggle .28s ease-in-out infinite alternate; }
   @keyframes writeWiggle{
-    from{ transform:rotate(2deg) translate(0,0); }
-    to{ transform:rotate(13deg) translate(2px,-3px); }
+    from{ transform:scaleX(-1) rotate(2deg) translate(0,0); }
+    to{ transform:scaleX(-1) rotate(13deg) translate(-2px,-3px); }
   }
   .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .label{ font-size:16px; font-weight:700; color:var(--sub); margin:12px 0 7px; }
@@ -361,7 +361,7 @@
   <div class="card">
     <div class="writeNote" id="writeNote">
       <div class="pin">📌</div>
-      <textarea id="input" placeholder="여기에 적어보세요 ✏️ 예) 내일 우산 챙기기…" rows="2"></textarea>
+      <textarea id="input" placeholder="여기에 적어보세요. 예) 내일 우산 챙기기…" rows="2"></textarea>
       <div class="pencil" id="pencil">✏️</div>
     </div>
     <div class="label">어떻게 알려줄까요?</div>
@@ -835,7 +835,7 @@ settingsOverlay.addEventListener("click", (e) => {
     }
     const caretX = 16 + lastW;
     const baseline = 22 + (lines - 1) * lineHeight + lineHeight - 7;
-    const x = Math.max(2, Math.min(caretX - 25, note.clientWidth - 34));
+    const x = Math.max(2, Math.min(caretX - 5, note.clientWidth - 34));
     const y = baseline - 29;
     pencil.style.left = x + "px";
     pencil.style.top = Math.min(y, note.clientHeight - 38) + "px";
