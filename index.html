@@ -124,7 +124,7 @@
     border-bottom-right-radius:16px;
   }
   .writeNote .pin{ position:absolute; top:7px; right:11px; font-size:16px; }
-  .writeNote textarea{ color:#3d3428; caret-color:#f08a1d; min-height:66px; }
+  .writeNote textarea{ color:#3d3428; caret-color:#f08a1d; min-height:66px; overflow:hidden; }
   .pencil{
     position:absolute; font-size:30px; line-height:1; pointer-events:none; z-index:3;
     opacity:0; transform:scaleX(-1) rotate(8deg) translateY(4px); transition:opacity .2s;
@@ -850,6 +850,19 @@ settingsOverlay.addEventListener("click", (e) => {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   let idleTimer = null;
+  function autoGrow(scroll){
+    const before = input.offsetHeight;
+    input.style.height = "auto";
+    input.style.height = Math.max(66, input.scrollHeight) + "px";
+    if (scroll && input.offsetHeight > before){
+      /* 포스트잇이 늘어난 만큼 화면도 내려서 쓰는 줄이 키보드 위에 보이게 */
+      requestAnimationFrame(() => {
+        const viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const bottom = note.getBoundingClientRect().bottom;
+        if (bottom > viewH - 12) window.scrollBy({ top: bottom - viewH + 28, behavior:"smooth" });
+      });
+    }
+  }
   function placePencil(){
     const style = getComputedStyle(input);
     ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -881,8 +894,8 @@ settingsOverlay.addEventListener("click", (e) => {
     clearTimeout(idleTimer);
     if (writing) idleTimer = setTimeout(() => pencil.classList.remove("writing"), 650);
   }
-  input.addEventListener("focus", () => showPencil(false));
-  input.addEventListener("input", () => showPencil(true));
+  input.addEventListener("focus", () => { autoGrow(false); showPencil(false); });
+  input.addEventListener("input", () => { autoGrow(true); showPencil(true); });
   input.addEventListener("click", () => showPencil(false));
   input.addEventListener("keyup", () => showPencil(false));
   input.addEventListener("blur", () => { pencil.classList.remove("show","writing"); });
