@@ -24,45 +24,33 @@
     --bg1:#ffe9c9; --bg2:#ffe3ec; --bg3:#dcf5ee; --bg:#fffaf0;
     --font:"Poor Story","Apple SD Gothic Neo",sans-serif;
   }
-  body[data-theme="strawberry"]{ --ink:#5a2d3a; --sub:#b07a8a; --line:#ffd3df; --card:#fff7fa;
-    --accent:#ff7fa5; --accent-dark:#f45d8c; --bg1:#ffd9e5; --bg2:#ffeef3; --bg3:#ffe3c2; --bg:#fff5f8; }
-  body[data-theme="mint"]{ --ink:#23423c; --sub:#6f948c; --line:#c4e9de; --card:#f6fffc;
-    --accent:#2ec4a6; --accent-dark:#1da88a; --bg1:#c9f2e6; --bg2:#dff7ff; --bg3:#fff3c9; --bg:#f2fbf8; }
-  body[data-theme="lavender"]{ --ink:#3c3358; --sub:#8b82ad; --line:#ddd3f5; --card:#faf8ff;
-    --accent:#9b7ede; --accent-dark:#8263cf; --bg1:#e4dbff; --bg2:#ffe0f0; --bg3:#d8f3ff; --bg:#f7f4ff; }
-  body[data-theme="lemon"]{ --ink:#4a3f1c; --sub:#a08c52; --line:#f2e3a1; --card:#fffdf0;
-    --accent:#f5b921; --accent-dark:#dd9f06; --bg1:#fff0b3; --bg2:#ffe3c2; --bg3:#e2f5c8; --bg:#fffbe8; }
-  body[data-theme="cotton"]{ --ink:#5a3d55; --sub:#b08aa8; --line:#f5d3ec; --card:#fffafd;
-    --accent:#f28fc2; --accent-dark:#e56fae; --bg1:#ffd9ef; --bg2:#d9ecff; --bg3:#fff0c9; --bg:#fff5fb; }
-  body[data-theme="peach"]{ --ink:#5c3a2e; --sub:#b58a76; --line:#ffd9c4; --card:#fffaf6;
-    --accent:#ff9e7a; --accent-dark:#f27f57; --bg1:#ffe0cf; --bg2:#ffd6e0; --bg3:#fff3c9; --bg:#fff7f0; }
-  body[data-theme="sky"]{ --ink:#2e4356; --sub:#7d99ad; --line:#c9e4f5; --card:#f7fcff;
-    --accent:#6db9e8; --accent-dark:#4a9fd8; --bg1:#d3edff; --bg2:#e3f6ff; --bg3:#ffe9f2; --bg:#f2faff; }
-  body[data-theme="heart"]{ --ink:#5a2d3a; --sub:#b07a8a; --line:#ffd3df; --card:#fff9fb;
-    --accent:#ff7fa5; --accent-dark:#f45d8c; --bg1:#ffd9e5; --bg2:#ffeef3; --bg3:#ffe3c2; --bg:#fff5f8; }
-  body[data-theme="star"]{ --ink:#4a3f1c; --sub:#a08c52; --line:#f2e3a1; --card:#fffdf4;
-    --accent:#f5b921; --accent-dark:#dd9f06; --bg1:#fff0b3; --bg2:#ffe9f2; --bg3:#d9f2ff; --bg:#fffbe8; }
-  body[data-theme="cloud"]{ --ink:#3a4a5c; --sub:#8aa0b5; --line:#d6e6f2; --card:#fbfdfe;
-    --accent:#8fc7e8; --accent-dark:#66a9d4; --bg1:#e3f2fc; --bg2:#fdf0f6; --bg3:#eaf7ee; --bg:#f6fbfe; }
-  body[data-theme="heart"]{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M32%2046%20C14%2032%2018%2014%2032%2022%20C46%2014%2050%2032%2032%2046Z%27%20fill%3D%27%23ffb3c9%27%20fill-opacity%3D%27.55%27%2F%3E%3C%2Fsvg%3E"),
-      radial-gradient(circle at 12% 8%, var(--bg1) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 22%, var(--bg2) 0 70px, transparent 71px), linear-gradient(var(--bg),var(--bg));
-    background-size:64px 64px, auto, auto, auto; }
-  body[data-theme="star"]{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M32%2012%20L37%2026%20L52%2027%20L40%2036%20L44%2050%20L32%2042%20L20%2050%20L24%2036%20L12%2027%20L27%2026Z%27%20fill%3D%27%23ffd93d%27%20fill-opacity%3D%27.6%27%2F%3E%3C%2Fsvg%3E"),
-      radial-gradient(circle at 12% 8%, var(--bg1) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 22%, var(--bg2) 0 70px, transparent 71px), linear-gradient(var(--bg),var(--bg));
-    background-size:64px 64px, auto, auto, auto; }
-  body[data-theme="cloud"]{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.75%27%3E%3Cellipse%20cx%3D%2726%27%20cy%3D%2738%27%20rx%3D%2715%27%20ry%3D%2710%27%2F%3E%3Cellipse%20cx%3D%2740%27%20cy%3D%2734%27%20rx%3D%2713%27%20ry%3D%2711%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2736%27%20width%3D%2738%27%20height%3D%2711%27%20rx%3D%275%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
-      radial-gradient(circle at 12% 8%, var(--bg1) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 22%, var(--bg2) 0 70px, transparent 71px), linear-gradient(var(--bg),var(--bg));
-    background-size:88px 88px, auto, auto, auto; }
-  body[data-theme="cotton"]{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%275%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.65%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2748%27%20r%3D%275%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.65%27%2F%3E%3C%2Fsvg%3E"),
-      radial-gradient(circle at 12% 8%, var(--bg1) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 22%, var(--bg2) 0 70px, transparent 71px),
-      radial-gradient(circle at 80% 90%, var(--bg3) 0 100px, transparent 101px), linear-gradient(var(--bg),var(--bg));
-    background-size:48px 48px, auto, auto, auto, auto; }
-  body[data-theme="night"]{ --ink:#f2ecff; --sub:#a99fd1; --line:#3d3763; --card:#26224a;
-    --accent:#ffb35c; --accent-dark:#ffb35c; --bg1:#322d63; --bg2:#452b57; --bg3:#1f3a52; --bg:#191633; }
+  /* 깔끔한 테마 */
+  body[data-theme="clean"]{ --ink:#2f3338; --sub:#8a9099; --line:#e6e8eb; --card:#ffffff;
+    --accent:#5b8def; --accent-dark:#3f74d6; --bg1:#eef2f7; --bg2:#f4f6f9; --bg3:#eef2f7; --bg:#fafbfc; }
+  body[data-theme="beige"]{ --ink:#4a4238; --sub:#9a8f7d; --line:#e9e0d0; --card:#fffdf8;
+    --accent:#c09a6b; --accent-dark:#a87f52; --bg1:#f3ead9; --bg2:#f8f1e4; --bg3:#f3ead9; --bg:#fbf8f2; }
+  /* 시원한 테마 */
+  body[data-theme="sky"]{ --ink:#2c4256; --sub:#7d99ad; --line:#d3e7f4; --card:#fbfdff;
+    --accent:#5aa9dd; --accent-dark:#3f8fc4; --bg1:#d9eefb; --bg2:#eaf6fd; --bg3:#d9eefb; --bg:#f4fafd; }
+  body[data-theme="mint"]{ --ink:#24423c; --sub:#74958c; --line:#cfe9e0; --card:#fbfffd;
+    --accent:#35b493; --accent-dark:#23967a; --bg1:#d8f3ea; --bg2:#ecf8f3; --bg3:#d8f3ea; --bg:#f4fbf8; }
+  /* 파스텔톤 */
+  body[data-theme="pastel-pink"]{ --ink:#5a3a44; --sub:#ad8a94; --line:#f3dbe2; --card:#fffafc;
+    --accent:#e58aa5; --accent-dark:#d66f8f; --bg1:#fbe3eb; --bg2:#fdf0f4; --bg3:#fbe3eb; --bg:#fef7f9; }
+  body[data-theme="pastel-lavender"]{ --ink:#413a5c; --sub:#8f87ad; --line:#e0daf2; --card:#fcfaff;
+    --accent:#9a86d6; --accent-dark:#7f6ac0; --bg1:#e9e2fa; --bg2:#f3effc; --bg3:#e9e2fa; --bg:#f9f7fd; }
+  /* 사무용 */
+  body[data-theme="office-navy"]{ --ink:#26334d; --sub:#7c879e; --line:#d8dee9; --card:#ffffff;
+    --accent:#33507e; --accent-dark:#243c63; --bg1:#dde5f0; --bg2:#eef2f8; --bg3:#dde5f0; --bg:#f5f7fa; }
+  body[data-theme="office-gray"]{ --ink:#33373d; --sub:#868d96; --line:#dde0e4; --card:#ffffff;
+    --accent:#6b7684; --accent-dark:#525c68; --bg1:#e6e9ec; --bg2:#f1f3f5; --bg3:#e6e9ec; --bg:#f7f8f9; }
+  /* 학생용 */
+  body[data-theme="student-note"]{ --ink:#33404f; --sub:#8494a5; --line:#d9e4ee; --card:#ffffff;
+    --accent:#e06c5b; --accent-dark:#c95543; --bg1:#e3edf6; --bg2:#f0f6fb; --bg3:#e3edf6; --bg:#f7fafc; }
+  body[data-theme="student-note"]{ background-image:repeating-linear-gradient(transparent, transparent 35px, rgba(90,140,190,.10) 36px),
+      linear-gradient(var(--bg),var(--bg)); }
+  body[data-theme="student-pencil"]{ --ink:#4c4028; --sub:#9c8f6d; --line:#eee3c2; --card:#fffdf4;
+    --accent:#e8a13a; --accent-dark:#cf8a26; --bg1:#fbeecb; --bg2:#fdf6e0; --bg3:#fbeecb; --bg:#fefaf0; }
   body[data-font="jua"]{ --font:"Jua","Apple SD Gothic Neo",sans-serif; }
   body[data-font="gaegu"]{ --font:"Gaegu","Apple SD Gothic Neo",sans-serif; }
   body[data-font="dongle"]{ --font:"Dongle","Apple SD Gothic Neo",sans-serif; font-size:21px; }
@@ -186,6 +174,15 @@
   .swatch.on{ border-color:var(--ink); transform:scale(1.1); }
   .swatch small{ display:none; }
   .themeName{ font-size:15px; color:var(--sub); font-weight:700; margin-top:7px; }
+  .themeGroup{ width:100%; margin-top:10px; }
+  .themeGroupName{ font-size:14px; font-weight:700; color:var(--sub); margin-bottom:6px; }
+  .themeChip{
+    display:inline-flex; align-items:center; gap:7px; padding:8px 13px 8px 9px; cursor:pointer;
+    border:1.5px solid var(--line); border-radius:999px; background:var(--card);
+    font-family:inherit; font-size:16px; font-weight:700; color:var(--ink);
+  }
+  .themeChip.on{ border-color:var(--accent-dark); background:var(--bg2); }
+  .themeDot{ width:20px; height:20px; border-radius:50%; border:1px solid rgba(0,0,0,.08); flex:none; }
   .windowRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:17px; font-weight:700; }
   .switch{ position:relative; width:52px; height:30px; flex:none; }
   .switch input{ opacity:0; width:0; height:0; }
@@ -459,19 +456,19 @@
 <script>
 const INTERVALS = [5, 10, 15, 30, 60];
 const THEMES = [
-  { id:"postit",     name:"파스텔 포스트잇", emoji:"📌", sw:"linear-gradient(135deg,#fff3b0,#ffd6e0)", notes:["#fff3b0","#ffd6e0","#c8f2e4","#d3e5ff","#ffe3c2","#eadcff"] },
-  { id:"strawberry", name:"딸기우유",       emoji:"🍓", sw:"linear-gradient(135deg,#ffb3c9,#ff7fa5)", notes:["#ffe0ea","#ffd0dd","#fff0d6","#ffe9f2","#ffd9c9","#f3e0ff"] },
-  { id:"mint",       name:"민트소다",       emoji:"🌿", sw:"linear-gradient(135deg,#9fe8d4,#2ec4a6)", notes:["#d2f5e9","#c9efff","#e6ffd9","#fff6c9","#d9f2ff","#ffe9f2"] },
-  { id:"lavender",   name:"라벤더",         emoji:"💜", sw:"linear-gradient(135deg,#cdbcf5,#9b7ede)", notes:["#e7defc","#ffdffa","#d8ecff","#ffe9d2","#e2f7e8","#fff3b0"] },
-  { id:"lemon",      name:"레몬샤베트",     emoji:"🍋", sw:"linear-gradient(135deg,#ffe97a,#f5b921)", notes:["#fff6b8","#ffe9b8","#eaffc9","#ffdcc9","#fff0f5","#d9f7ff"] },
-  { id:"cotton",     name:"솜사탕 파스텔", emoji:"🍭", sw:"linear-gradient(135deg,#ffd9ef,#d9ecff)", notes:["#ffe3f2","#e0f0ff","#fff3c9","#e6ffe9","#f0e3ff","#ffe9d9"] },
-  { id:"peach",      name:"복숭아우유",   emoji:"🍑", sw:"linear-gradient(135deg,#ffd9c4,#ffb59e)", notes:["#ffe7d9","#ffdcc9","#fff0d6","#ffe0ea","#eaffdd","#fff6b8"] },
-  { id:"sky",        name:"하늘소다",     emoji:"🫧", sw:"linear-gradient(135deg,#c9e9ff,#8fd0f5)", notes:["#dff3ff","#d3ecff","#e6fff4","#fff6d9","#ffe9f2","#e9e4ff"] },
-  { id:"heart",      name:"하트뿅뿅",     emoji:"💗", sw:"linear-gradient(135deg,#ffd0dd,#ff8fab)", notes:["#ffe0ea","#ffd0dd","#fff0f5","#ffe9d9","#f3e0ff","#e0f7ee"] },
-  { id:"star",       name:"별사탕",       emoji:"⭐", sw:"linear-gradient(135deg,#fff0a8,#ffd93d)", notes:["#fff6b8","#ffeeb8","#ffe0ea","#dff3ff","#eaffc9","#f0e3ff"] },
-  { id:"cloud",      name:"구름빵",       emoji:"☁️", sw:"linear-gradient(135deg,#eaf5fc,#c9e2f2)", notes:["#eef7fd","#e3f2fc","#fdf0f6","#eaf7ee","#fff8dd","#f0eafd"] },
-  { id:"night",      name:"밤하늘",         emoji:"🌙", sw:"linear-gradient(135deg,#3d3763,#191633)", notes:["#fff3b0","#ffd6e0","#c8f2e4","#d3e5ff","#ffe3c2","#eadcff"] },
+  { id:"clean",           group:"깔끔한 테마", name:"화이트",     emoji:"🤍", sw:"linear-gradient(135deg,#ffffff,#e8edf3)", notes:["#ffffff","#f2f5f8","#eef4fb","#f6f3ee","#eef7f2","#f7f0f4"] },
+  { id:"beige",           group:"깔끔한 테마", name:"베이지",     emoji:"🧸", sw:"linear-gradient(135deg,#f6ecd9,#e3d2b4)", notes:["#faf3e3","#f5ead2","#f8efe0","#f1e8d8","#fbf5e9","#efe4cf"] },
+  { id:"sky",             group:"시원한 테마", name:"하늘",       emoji:"🩵", sw:"linear-gradient(135deg,#d9eefb,#9fd2f2)", notes:["#e3f2fc","#d6ecfa","#eaf6fd","#e0f4f1","#eef4fb","#f2f8fd"] },
+  { id:"mint",            group:"시원한 테마", name:"민트",       emoji:"🌿", sw:"linear-gradient(135deg,#d8f3ea,#8fd8c2)", notes:["#e0f5ec","#d2efe2","#eaf8f2","#dff3f7","#eef7e9","#f4fbf8"] },
+  { id:"pastel-pink",     group:"파스텔톤",   name:"파스텔 핑크", emoji:"🌸", sw:"linear-gradient(135deg,#fbe3eb,#f4b8cb)", notes:["#fdeaf0","#fbdfe8","#fdf1e7","#f9e8f2","#eef7ef","#fef5f8"] },
+  { id:"pastel-lavender", group:"파스텔톤",   name:"파스텔 라벤더", emoji:"🪻", sw:"linear-gradient(135deg,#e9e2fa,#c3b2ec)", notes:["#efe9fb","#e5dcf8","#f3eefc","#e8f0fa","#f9ecf3","#eef7ef"] },
+  { id:"office-navy",     group:"사무용",     name:"네이비",     emoji:"💼", sw:"linear-gradient(135deg,#dde5f0,#8fa5c4)", notes:["#eef2f8","#e2eaf4","#f2f5f9","#e8eef6","#eef4f1","#f5f7fa"] },
+  { id:"office-gray",     group:"사무용",     name:"그레이",     emoji:"🗂️", sw:"linear-gradient(135deg,#eceef0,#b9c0c8)", notes:["#f2f3f5","#e9ebed","#f5f6f7","#eceff2","#f0f2ee","#f7f8f9"] },
+  { id:"student-note",    group:"학생용",     name:"노트",       emoji:"📓", sw:"linear-gradient(135deg,#ffffff,#cfe0ef)", notes:["#ffffff","#eef5fb","#fdf3e7","#eef7ef","#f9eef3","#f4f8fc"] },
+  { id:"student-pencil",  group:"학생용",     name:"연필",       emoji:"✏️", sw:"linear-gradient(135deg,#fbeecb,#f2cd7e)", notes:["#fdf3d7","#fbeecb","#fdf6e0","#fdeedd","#f3f7e3","#fefaf0"] },
 ];
+const OLD_THEME_MAP = { postit:"clean", strawberry:"pastel-pink", heart:"pastel-pink", cotton:"pastel-pink",
+  peach:"pastel-pink", cloud:"sky", lemon:"student-pencil", star:"student-pencil", night:"office-navy" };
 const FONTS = [
   { id:"poor",      name:"푸어스토리체", family:"'Poor Story'" },
   { id:"dongle",    name:"동글체",       family:"Dongle" },
@@ -487,7 +484,7 @@ const FONTS = [
 ];
 const KEY = "toktok-memo-v1", SKEY = "toktok-memo-settings-v1";
 let memos = load(KEY, []);
-let settings = Object.assign({ theme:"postit", font:"poor", winOn:false, winStart:"09:00", winEnd:"22:00", popOn:true, soundOn:true, vibeOn:true }, load(SKEY, {}));
+let settings = Object.assign({ theme:"clean", font:"poor", winOn:false, winStart:"09:00", winEnd:"22:00", popOn:true, soundOn:true, vibeOn:true }, load(SKEY, {}));
 if (!settings.fontV2){ settings.font = "poor"; settings.fontV2 = true; }  // 기본 글꼴은 푸어스토리
 let newInterval = 10, newMode = "interval";
 let popupId = null, audioCtx = null;
@@ -624,14 +621,21 @@ function act(action, id, val){
 
 /* 꾸미기: 테마 · 글씨체 · 시간대 */
 function applySettings(){
-  document.body.dataset.theme = settings.theme === "postit" ? "" : settings.theme;
+  if (OLD_THEME_MAP[settings.theme]){ settings.theme = OLD_THEME_MAP[settings.theme]; saveSettings(); }
+  if (!THEMES.some(t => t.id === settings.theme)) settings.theme = "clean";
+  document.body.dataset.theme = settings.theme;
   document.body.dataset.font = settings.font;
   const theme = THEMES.find(t => t.id === settings.theme) || THEMES[0];
   document.getElementById("writeNote").style.backgroundColor = theme.notes[0];
-  document.getElementById("themeName").textContent = `${theme.emoji} 지금 테마: ${theme.name}`;
-  document.getElementById("themes").innerHTML = THEMES.map(t =>
-    `<button class="swatch ${t.id===settings.theme?"on":""}" data-theme="${t.id}" title="${t.name}" style="background:${t.sw}">${t.emoji}</button>`).join("");
-  document.querySelectorAll("#themes .swatch").forEach(b => b.onclick = () => {
+  document.getElementById("themeName").textContent = `지금 테마: ${theme.group} · ${theme.name}`;
+  const groups = [...new Set(THEMES.map(t => t.group))];
+  document.getElementById("themes").innerHTML = groups.map(g =>
+    `<div class="themeGroup"><div class="themeGroupName">${g}</div><div class="swatches">` +
+    THEMES.filter(t => t.group === g).map(t =>
+      `<button class="themeChip ${t.id===settings.theme?"on":""}" data-theme="${t.id}">
+         <span class="themeDot" style="background:${t.sw}"></span>${t.name}</button>`).join("") +
+    `</div></div>`).join("");
+  document.querySelectorAll("#themes .themeChip").forEach(b => b.onclick = () => {
     settings.theme = b.dataset.theme; saveSettings(); applySettings(); render();
     toast(`${(THEMES.find(t=>t.id===settings.theme)||{}).name} 테마로 바꿨어요 🎨`);
   });
