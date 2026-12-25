@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&family=Poor+Story&family=Single+Day&family=Yeon+Sung&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&family=Poor+Story&family=Single+Day&family=Yeon+Sung&family=Bagel+Fat+One&family=Kirang+Haerang&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&family=Nanum+Gothic:wght@400;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Brush+Script&family=East+Sea+Dokdo&family=Stylish&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
 <title>톡톡 메모 — 생각나면 바로 적고, 계속 알려줘요</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,6 +51,10 @@
       linear-gradient(var(--bg),var(--bg)); }
   body[data-theme="student-pencil"]{ --ink:#4c4028; --sub:#9c8f6d; --line:#eee3c2; --card:#fffdf4;
     --accent:#e8a13a; --accent-dark:#cf8a26; --bg1:#fbeecb; --bg2:#fdf6e0; --bg3:#fbeecb; --bg:#fefaf0; }
+  body[data-theme="student-pencil"]{ background-image:
+      linear-gradient(90deg, transparent 40px, rgba(224,108,91,.28) 41px, rgba(224,108,91,.28) 42px, transparent 43px),
+      repeating-linear-gradient(transparent, transparent 35px, rgba(120,140,180,.16) 36px),
+      linear-gradient(#fdf6e0,#fbf0d2); }
   body[data-font="jua"]{ --font:"Jua","Apple SD Gothic Neo",sans-serif; }
   body[data-font="gaegu"]{ --font:"Gaegu","Apple SD Gothic Neo",sans-serif; }
   body[data-font="dongle"]{ --font:"Dongle","Apple SD Gothic Neo",sans-serif; font-size:21px; }
@@ -61,6 +65,17 @@
   body[data-font="dodum"]{ --font:"Gowun Dodum","Apple SD Gothic Neo",sans-serif; font-size:16.5px; }
   body[data-font="nanumpen"]{ --font:"Nanum Pen Script","Apple SD Gothic Neo",sans-serif; font-size:20px; }
   body[data-font="dohyeon"]{ --font:"Do Hyeon","Apple SD Gothic Neo",sans-serif; }
+  body[data-font="bagel"]{ --font:"Bagel Fat One","Apple SD Gothic Neo",sans-serif; }
+  body[data-font="kirang"]{ --font:"Kirang Haerang","Apple SD Gothic Neo",sans-serif; font-size:19px; }
+  body[data-font="blackhan"]{ --font:"Black Han Sans","Apple SD Gothic Neo",sans-serif; }
+  body[data-font="noto"]{ --font:"Noto Sans KR","Apple SD Gothic Neo",sans-serif; font-size:16px; }
+  body[data-font="nanumgothic"]{ --font:"Nanum Gothic","Apple SD Gothic Neo",sans-serif; font-size:16px; }
+  body[data-font="batang"]{ --font:"Gowun Batang","Apple SD Gothic Neo",serif; font-size:16.5px; }
+  body[data-font="plex"]{ --font:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif; font-size:16px; }
+  body[data-font="brush"]{ --font:"Nanum Brush Script","Apple SD Gothic Neo",sans-serif; font-size:21px; }
+  body[data-font="dokdo"]{ --font:"East Sea Dokdo","Apple SD Gothic Neo",sans-serif; font-size:21px; }
+  body[data-font="stylish"]{ --font:"Stylish","Apple SD Gothic Neo",sans-serif; font-size:18.5px; }
+  body[data-font="sunflower"]{ --font:"Sunflower","Apple SD Gothic Neo",sans-serif; font-size:17px; }
   body{
     margin:0; color:var(--ink); font-family:var(--font); font-size:17px;
     background:var(--bg);
@@ -477,6 +492,17 @@ const FONTS = [
   { id:"dohyeon",   name:"도현체",       family:"'Do Hyeon'" },
   { id:"nanumpen",  name:"나눔펜체",     family:"'Nanum Pen Script'" },
   { id:"dodum",     name:"고운돋움체",   family:"'Gowun Dodum'" },
+  { id:"bagel",     name:"베이글체",     family:"'Bagel Fat One'" },
+  { id:"kirang",    name:"키랑해랑체",   family:"'Kirang Haerang'" },
+  { id:"blackhan",  name:"블랙한산스",   family:"'Black Han Sans'" },
+  { id:"noto",      name:"노토산스",     family:"'Noto Sans KR'" },
+  { id:"nanumgothic", name:"나눔고딕",   family:"'Nanum Gothic'" },
+  { id:"batang",    name:"고운바탕체",   family:"'Gowun Batang'" },
+  { id:"plex",      name:"플렉스체",     family:"'IBM Plex Sans KR'" },
+  { id:"brush",     name:"나눔붓체",     family:"'Nanum Brush Script'" },
+  { id:"dokdo",     name:"동해독도체",   family:"'East Sea Dokdo'" },
+  { id:"stylish",   name:"스타일리시체", family:"'Stylish'" },
+  { id:"sunflower", name:"해바라기체",   family:"'Sunflower'" },
 ];
 const KEY = "toktok-memo-v1", SKEY = "toktok-memo-settings-v1";
 let memos = load(KEY, []);
@@ -623,14 +649,10 @@ function applySettings(){
   document.body.dataset.font = settings.font;
   const theme = THEMES.find(t => t.id === settings.theme) || THEMES[0];
   document.getElementById("writeNote").style.backgroundColor = theme.notes[0];
-  document.getElementById("themeName").textContent = `지금 테마: ${theme.group} · ${theme.name}`;
-  const groups = [...new Set(THEMES.map(t => t.group))];
-  document.getElementById("themes").innerHTML = groups.map(g =>
-    `<div class="themeGroup"><div class="themeGroupName">${g}</div><div class="swatches">` +
-    THEMES.filter(t => t.group === g).map(t =>
-      `<button class="themeChip ${t.id===settings.theme?"on":""}" data-theme="${t.id}">
-         <span class="themeDot" style="background:${t.sw}"></span>${t.name}</button>`).join("") +
-    `</div></div>`).join("");
+  document.getElementById("themeName").textContent = `지금 테마: ${theme.name}`;
+  document.getElementById("themes").innerHTML = THEMES.map(t =>
+    `<button class="themeChip ${t.id===settings.theme?"on":""}" data-theme="${t.id}">
+       <span class="themeDot" style="background:${t.sw}"></span>${t.name}</button>`).join("");
   document.querySelectorAll("#themes .themeChip").forEach(b => b.onclick = () => {
     settings.theme = b.dataset.theme; saveSettings(); applySettings(); render();
     toast(`${(THEMES.find(t=>t.id===settings.theme)||{}).name} 테마로 바꿨어요 🎨`);
