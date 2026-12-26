@@ -585,7 +585,14 @@ document.querySelectorAll("#modeRow button").forEach(b => b.onclick = () => {
   document.getElementById("timeBox").style.display = newMode === "time" ? "" : "none";
   renderNewIntervals();
 });
+/* 입력칸 밖을 누르면 키보드 내리기 */
+document.addEventListener("touchend", (e) => {
+  const a = document.activeElement;
+  if (a && a.tagName === "TEXTAREA" && !a.contains(e.target) &&
+      !e.target.closest("button, input, select, label, .chip, .themeChip")) a.blur();
+}, { passive:true });
 document.getElementById("addBtn").onclick = () => {
+  document.getElementById("input").blur();
   const input = document.getElementById("input");
   const text = input.value.trim();
   if (!text){ toast("메모 내용을 먼저 적어주세요 ✏️"); input.focus(); return; }
